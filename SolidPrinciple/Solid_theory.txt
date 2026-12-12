@@ -1,0 +1,9 @@
+Why Solid Principle
+ - Code Maintainability, Readability 
+ - To Reduce Bugs
+ 
+ S (Single Responsibility Principle) : A class should have only one reason to change / A Class should do only one thing 
+ O: Open-Close Principle : 
+ L: Liskov Substitution Principle
+ I: Interface Segrigation Principle
+ D: Dependency Inversion Principle
