@@ -11,4 +11,4 @@ Two Sum
 -------
 Asking No --> Use two Pointer
 Asking Index and array is Sorted ---> Use Two pointer
-Asking Index array is not sorted --> No Two pointer
+Asking Index, array is not sorted --> No Two pointer

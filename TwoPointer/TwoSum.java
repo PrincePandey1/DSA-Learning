@@ -1,5 +1,8 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class TwoSum{
 
@@ -32,46 +35,38 @@ public class TwoSum{
     }
 
 // Using Hashmap
-    public static ArrayList findTwoSumUsingHashMap(int[]numbers, int target){
+    public static List<Integer> findTwoSumUsingHashMap(int[]numbers, int target){
 
-        HashMap<Integer, Integer> map = new HashMap<>();
-        ArrayList<Integer> list = new ArrayList<>();
+        Map<Integer, Integer> map = new HashMap<>();
+        
 
         // a+b = c ---> b = c-a;
 
-        for(int a: numbers){
-            
-             int temp = target - int[a];
-
-           map.put(temp, map.getOrDefault(temp)+1, 0);
-        }
-
-
-        int count = 0;
-
         for(int i=0; i < numbers.length; i++){
-
-            int key = target - numbers[i]
-
-            if(map.containsKey(key) && count <= 2){
-                list.add(i);
-                count++;
-            }
+            
+             int temp = target - numbers[i];
+             
+             if(map.containsKey(temp)){
+            return  Arrays.asList(map.get(temp), i);
+             
         }
 
-         return list;
+         map.put(numbers[i], i);
+       
+        }
 
+         return new ArrayList<>();
     }
 
 
     public static void main(String[] args) {
 
-        int[] inp = {2,3,5,7};
-        int target = 8;
+        int[] inp = {2,7, 11, 15};
+        int target = 18;
 
-      ArrayList<Integer> l = findTwoSum(inp, target);
+     // ArrayList<Integer> l = findTwoSum(inp, target);
 
-   //   ArrayList<Integer> l = findTwoSumUsingHashMap(inp, target);
+      List<Integer> l = findTwoSumUsingHashMap(inp, target);
 
         System.out.println("Two sum number is : " + l);
  
