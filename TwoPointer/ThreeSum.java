@@ -106,17 +106,68 @@ public class ThreeSum {
 
 
 
+
+    public static int returnThreeSumLessThanTarget(int[] inp, int target){
+
+
+        Arrays.sort(inp);
+
+       
+        int n = inp.length;
+
+        int count = 0;
+
+
+        // inp[left] + inp[right] + inp[i] = 0;
+        // -inp[i] = inp[left] + inp[right];
+        
+        for(int i=0; i < n-2; i++){
+
+
+            int left = i+1;
+            int right = n-1;
+
+
+            while(left < right){
+                int sum = inp[i] + inp[left] + inp[right];
+
+
+                if(sum < target){
+                    //Then index b/w left and right will form possible pairs whose sum is less than target
+                    count+=right-left;
+                    left++;
+                }else{
+                    right--;
+                }
+
+            }
+
+        }
+
+        return count;
+        
+    }
+
+
+
     public static void main(String[] args) {
 
         int[] nums = {0,0,0};
         int target = 3;
+
+        int[] nums2 = {-2, 0, 1, 3};
+        int target2 = 2;
+
+
         List<List<Integer>> ans = returnThreeSumZero(nums);
 
         int ans2 = returnThreeSumTarget(nums, target);
 
-       System.out.println("The Sum closest to target : "+ ans2);
+        int ans3 = returnThreeSumLessThanTarget(nums2, target2);
 
-        System.out.println("Three sum whose sum is zero is : "+ ans);
+        System.out.println("The Sum closest to target : "+ ans2);
+
+        System.out.println("Three sum whose sum is less than target is : "+ ans3);
         
     }
     
